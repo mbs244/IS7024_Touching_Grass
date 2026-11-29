@@ -1,90 +1,381 @@
+
 @page "/Home"
+
 @{
-    ViewData["Title"] = "Plantwise - Home";
+    ViewData["Title"] = "PlantWise - Home";
 }
 
-<section class="plantwise-homepage" aria-labelledby="homepage-title">
-    <div class="container">
-        <header class="plantwise-homepage__brand">
-            <div class="plantwise-page-brand mb-2">
-                <img src="~/images/plant_wise_logo.png" alt="PlantWise logo" class="plantwise-page-brand__logo" />
-                <p class="h4 mb-0">PlantWise</p>
-            </div>
-            <p class="plantwise-homepage__tagline lead mb-0">Water smarter. Grow better.</p>
-        </header>
+<style>
+    .pw-landing {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 15px 60px;
+        color: #244b35;
+    }
 
-        <div class="plantwise-homepage__hero-layout">
-            <div class="plantwise-homepage__hero-copy">
-                <div class="plantwise-homepage__hero">
-                    <p class="text-uppercase fw-semibold mb-3">Smarter care for every garden</p>
-                    <h1 id="homepage-title" class="display-4">Make every drop count.</h1>
-                    <p class="lead">
-                        Get watering guidance tailored to your plants and local conditions,
-                        so you can make more informed watering decisions.
-                    </p>
-                    <form method="get" action="/" class="plantwise-homepage__start" aria-labelledby="get-started-heading">
-                        <div class="plantwise-homepage__start-heading">
-                            <h2 id="get-started-heading" class="h3">Find your plant care rhythm</h2>
-                            <p id="zip-help" class="text-muted">Enter your ZIP code to get started.</p>
-                        </div>
+    .pw-landing-hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 48px;
+    }
 
-                        <div class="plantwise-homepage__zip-field">
-                            <label for="zipCode" class="form-label">Enter your ZIP code</label>
-                            <input id="zipCode"
-                                   name="zipCode"
-                                   type="text"
-                                   class="form-control"
-                                   placeholder="5-digit ZIP code"
-                                   inputmode="numeric"
-                                   autocomplete="postal-code"
-                                   pattern="[0-9]{5}"
-                                   minlength="5"
-                                   maxlength="5"
-                                   required
-                                   aria-describedby="zip-help zip-format-help" />
-                            <div id="zip-format-help" class="form-text">
-                                Use five digits, including any leading zero.
-                            </div>
-                        </div>
+    .pw-landing-eyebrow {
+        color: #64836c;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+    }
 
-                        <button type="submit" class="btn btn-primary btn-lg w-100">Get Started</button>
-                    </form>
+    .pw-landing-title {
+        color: #244b35;
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700;
+        line-height: 1.12;
+        margin-bottom: 18px;
+    }
+
+    .pw-landing-tagline {
+        color: #52755a;
+        font-size: 21px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .pw-landing-description {
+        color: #68776b;
+        font-size: 17px;
+        line-height: 1.8;
+        margin-bottom: 28px;
+    }
+
+    .pw-landing-form {
+        background: #ffffff;
+        border: 1px solid #dfe7dc;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 8px 30px rgba(36, 75, 53, 0.06);
+    }
+
+    .pw-landing-form h2 {
+        color: #244b35;
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .pw-landing-form p {
+        color: #68776b;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .pw-landing-form .form-label {
+        color: #244b35;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .pw-landing-form .form-control {
+        border: 1px solid #cbd8c8;
+        border-radius: 9px;
+        padding: 13px 16px;
+        background: #ffffff;
+    }
+
+    .pw-landing-form .form-control:focus {
+        border-color: #82a17d;
+        box-shadow: 0 0 0 3px rgba(130, 161, 125, 0.2);
+    }
+
+    .pw-landing-form .form-text {
+        color: #68776b;
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .pw-landing-button {
+        display: block;
+        width: 100%;
+        background: #28583d;
+        color: #ffffff;
+        border: none;
+        border-radius: 9px;
+        padding: 14px 20px;
+        font-weight: 600;
+        margin-top: 22px;
+        transition: background 0.2s ease;
+    }
+
+    .pw-landing-button:hover {
+        background: #1d422e;
+        color: #ffffff;
+    }
+
+    .pw-landing-image {
+        margin: 0;
+        width: 100%;
+    }
+
+    .pw-landing-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(36, 75, 53, 0.10);
+    }
+
+    .pw-landing-steps {
+        margin-top: 64px;
+        padding-top: 44px;
+        border-top: 1px solid #dfe7dc;
+    }
+
+    .pw-landing-steps-heading {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .pw-landing-steps-heading h2 {
+        color: #244b35;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .pw-landing-steps-heading p {
+        color: #68776b;
+        font-size: 16px;
+    }
+
+    .pw-landing-step-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .pw-landing-step {
+        background: #ffffff;
+        border: 1px solid #dfe7dc;
+        border-radius: 16px;
+        padding: 28px;
+        height: 100%;
+        box-shadow: 0 5px 20px rgba(36, 75, 53, 0.04);
+    }
+
+    .pw-landing-step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #eaf2e7;
+        color: #356348;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .pw-landing-step h3 {
+        color: #244b35;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .pw-landing-step p {
+        color: #68776b;
+        font-size: 15px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    @@media (max-width: 768px) {
+        .pw-landing {
+            padding-top: 24px;
+        }
+
+        .pw-landing-hero {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .pw-landing-step-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .pw-landing-form {
+            padding: 22px;
+        }
+
+        .pw-landing-steps {
+            margin-top: 40px;
+        }
+    }
+</style>
+
+<section class="pw-landing"
+         aria-labelledby="homepage-title">
+
+    <div class="pw-landing-hero">
+
+        <div>
+
+            <p class="pw-landing-eyebrow">
+                Smarter care for every garden
+            </p>
+
+            <h1 id="homepage-title"
+                class="pw-landing-title">
+                Make every drop count.
+            </h1>
+
+            <p class="pw-landing-tagline">
+                Water smarter. Grow better.
+            </p>
+
+            <p class="pw-landing-description">
+                Get watering guidance tailored to your
+                plants and local conditions, so you can
+                make more informed watering decisions.
+            </p>
+
+            <form method="get"
+                  action="/"
+                  class="pw-landing-form"
+                  aria-labelledby="get-started-heading">
+
+                <h2 id="get-started-heading">
+                    Find your plant care rhythm.
+                </h2>
+
+                <p id="zip-help">
+                    Enter your ZIP code to get started.
+                </p>
+
+                <label for="zipCode"
+                       class="form-label">
+                    Enter your ZIP code
+                </label>
+
+                <input id="zipCode"
+                       name="zipCode"
+                       type="text"
+                       class="form-control"
+                       placeholder="5-digit ZIP code"
+                       inputmode="numeric"
+                       autocomplete="postal-code"
+                       pattern="[0-9]{5}"
+                       minlength="5"
+                       maxlength="5"
+                       required
+                       aria-describedby="zip-help zip-format-help" />
+
+                <div id="zip-format-help"
+                     class="form-text">
+                    Use five digits, including any leading zero.
                 </div>
-            </div>
 
-            <figure class="plantwise-homepage__hero-image">
-                <img src="/images/plantwise-hero.png"
-                     alt="Lush indoor plants gathered in a bright, welcoming space"
-                     loading="eager" />
-            </figure>
+                <button type="submit"
+                        class="pw-landing-button">
+                    Get started &rarr;
+                </button>
+
+            </form>
+
         </div>
 
-        <section class="plantwise-homepage__how-it-works py-5" aria-labelledby="how-it-works-heading">
-            <div class="text-center mb-4">
-                <h2 id="how-it-works-heading">How It Works</h2>
-                <p class="lead">Simple steps toward more informed plant care.</p>
-            </div>
+        <figure class="pw-landing-image">
 
-            <ol class="row row-cols-1 row-cols-md-3 g-4 list-unstyled mb-0">
-                <li class="col">
-                    <article class="h-100">
-                        <p class="h5">1. Enter Your Location</p>
-                        <p>Share your ZIP code so PlantWise can understand your local conditions.</p>
-                    </article>
-                </li>
-                <li class="col">
-                    <article class="h-100">
-                        <p class="h5">2. Choose Your Plants</p>
-                        <p>Tell us which plants you want to care for in your garden.</p>
-                    </article>
-                </li>
-                <li class="col">
-                    <article class="h-100">
-                        <p class="h5">3. Get Watering Guidance</p>
-                        <p>Receive guidance to help you water with greater confidence.</p>
-                    </article>
-                </li>
-            </ol>
-        </section>
+            <img src="/images/plantwise-hero.png"
+                 alt="Lush indoor plants gathered in a bright, welcoming space"
+                 loading="eager" />
+
+        </figure>
+
     </div>
+
+    <section class="pw-landing-steps"
+             aria-labelledby="how-it-works-heading">
+
+        <div class="pw-landing-steps-heading">
+
+            <p class="pw-landing-eyebrow">
+                Simple. Smart. Sustainable.
+            </p>
+
+            <h2 id="how-it-works-heading">
+                How it works.
+            </h2>
+
+            <p>
+                Three simple steps to smarter plant care.
+            </p>
+
+        </div>
+
+        <ol class="pw-landing-step-grid">
+
+            <li>
+                <article class="pw-landing-step">
+
+                    <span class="pw-landing-step-number">
+                        01
+                    </span>
+
+                    <h3>Enter your location</h3>
+
+                    <p>
+                        Share your ZIP code so PlantWise
+                        can understand your local conditions.
+                    </p>
+
+                </article>
+            </li>
+
+            <li>
+                <article class="pw-landing-step">
+
+                    <span class="pw-landing-step-number">
+                        02
+                    </span>
+
+                    <h3>Choose your plants</h3>
+
+                    <p>
+                        Tell us which plants you want to
+                        care for in your garden.
+                    </p>
+
+                </article>
+            </li>
+
+            <li>
+                <article class="pw-landing-step">
+
+                    <span class="pw-landing-step-number">
+                        03
+                    </span>
+
+                    <h3>Get watering guidance</h3>
+
+                    <p>
+                        Receive personalized guidance to
+                        help you water with greater confidence.
+                    </p>
+
+                </article>
+            </li>
+
+        </ol>
+
+    </section>
+
 </section>

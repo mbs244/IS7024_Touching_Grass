@@ -1,50 +1,105 @@
+
 @page "/"
 @model IndexModel
 @{
-    ViewData["Title"] = "Plantwise - Watering Guide";
+    ViewData["Title"] = "PlantWise - Watering Guide";
 }
 
 <section class="plantwise-homepage" aria-labelledby="homepage-title">
     <div class="container">
-        <header class="plantwise-homepage__brand">
-            <div class="plantwise-page-brand mb-2">
-                <img src="~/images/plant_wise_logo.png" alt="PlantWise logo" class="plantwise-page-brand__logo" />
-                <p class="h4 mb-0">PlantWise</p>
-            </div>
-            <p class="plantwise-homepage__tagline lead mb-0">Water smarter. Grow better.</p>
-        </header>
 
         <div class="plantwise-homepage__hero-layout">
             <div class="plantwise-homepage__hero-copy">
                 <div class="plantwise-homepage__hero">
-                    <p class="text-uppercase fw-semibold mb-3">Smarter care for every garden</p>
-                    <h1 id="homepage-title" class="display-4">Make every drop count.</h1>
-                    <p class="lead">Dynamic watering advice for your plants that knows the weather.</p>
 
-                    <form method="post" class="plantwise-homepage__start" id="watering-form">
-                        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                    <p class="text-uppercase fw-semibold mb-3">
+                        Water smarter. Grow better.
+                    </p>
+
+                    <h1 id="homepage-title" class="display-4">
+                        Make every drop count.
+                    </h1>
+
+                    <p class="lead">
+                        Personalized watering guidance for your plants,
+                        based on your location and local weather conditions.
+                    </p>
+
+                    <form method="post"
+                          class="plantwise-homepage__start"
+                          id="watering-form">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger"
+                             role="alert"></div>
 
                         <div class="mb-3">
-                            <label asp-for="ZipCode" class="form-label"></label>
-                            <input asp-for="ZipCode" class="form-control" inputmode="numeric" autocomplete="postal-code" aria-describedby="zip-help" />
-                            <div id="zip-help" class="form-text">Enter a supported five-digit USA ZIP code.</div>
-                            <span asp-validation-for="ZipCode" class="text-danger"></span>
+                            <label asp-for="ZipCode"
+                                   class="form-label"></label>
+
+                            <input asp-for="ZipCode"
+                                   class="form-control"
+                                   placeholder="e.g. 45202"
+                                   inputmode="numeric"
+                                   autocomplete="postal-code"
+                                   aria-describedby="zip-help" />
+
+                            <div id="zip-help" class="form-text">
+                                Enter a supported five-digit USA ZIP code.
+                            </div>
+
+                            <span asp-validation-for="ZipCode"
+                                  class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="PlantName" class="form-label"></label>
-                            <input asp-for="PlantName" class="form-control" autocomplete="off" data-plant-input aria-describedby="plant-help plant-search-status" aria-expanded="false" aria-autocomplete="list" />
-                            <input asp-for="SelectedPlantId" type="hidden" data-plant-id />
-                            <div class="form-text" id="plant-help">Type at least three characters to see common and scientific name suggestions.</div>
-                            <ul class="list-group mt-2 d-none" id="plant-suggestions" role="listbox" aria-label="Plant suggestions"></ul>
-                            <p class="small text-muted mt-2 mb-0 d-none" id="plant-search-status" role="status"></p>
-                            <span asp-validation-for="PlantName" class="text-danger"></span>
+                            <label asp-for="PlantName"
+                                   class="form-label"></label>
+
+                            <input asp-for="PlantName"
+                                   class="form-control"
+                                   placeholder="Search for your plant"
+                                   autocomplete="off"
+                                   data-plant-input
+                                   aria-describedby="plant-help plant-search-status"
+                                   aria-expanded="false"
+                                   aria-autocomplete="list" />
+
+                            <input asp-for="SelectedPlantId"
+                                   type="hidden"
+                                   data-plant-id />
+
+                            <div class="form-text" id="plant-help">
+                                Type at least three characters to see
+                                common and scientific name suggestions.
+                            </div>
+
+                            <ul class="list-group mt-2 d-none"
+                                id="plant-suggestions"
+                                role="listbox"
+                                aria-label="Plant suggestions"></ul>
+
+                            <p class="small text-muted mt-2 mb-0 d-none"
+                               id="plant-search-status"
+                               role="status"></p>
+
+                            <span asp-validation-for="PlantName"
+                                  class="text-danger"></span>
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-lg w-100" data-submit-button>
-                            <span data-submit-label>Calculate watering need</span>
-                            <span class="spinner-border spinner-border-sm d-none" aria-hidden="true" data-submit-spinner></span>
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100"
+                                data-submit-button>
+
+                            <span data-submit-label>
+                                Calculate watering need
+                            </span>
+
+                            <span class="spinner-border spinner-border-sm d-none"
+                                  aria-hidden="true"
+                                  data-submit-spinner></span>
                         </button>
+
                     </form>
                 </div>
             </div>
@@ -56,44 +111,170 @@
             </figure>
         </div>
 
-        @if (Model.RecommendationError is not null)
+        <!-- Recommendation error -->
+
+        @if (Model.RecommendationError is not null &&
+             !(ViewData.ModelState.TryGetValue(string.Empty, out var summaryState) &&
+               summaryState.Errors.Any(e => e.ErrorMessage == Model.RecommendationError)))
         {
-            <div class="alert alert-warning mt-4" role="alert">@Model.RecommendationError</div>
+            <div class="plantwise-result-error" role="alert">
+                <strong>Unable to calculate watering needs</strong>
+
+                <p class="mb-0">
+                    @Model.RecommendationError
+                </p>
+            </div>
         }
+
+        <!-- Watering recommendation results -->
 
         @if (Model.Recommendation is not null)
         {
-            <div class="card shadow-sm mt-4" aria-labelledby="recommendation-heading">
-                <div class="card-body">
-                    <h2 id="recommendation-heading" class="h4">@Model.Recommendation.PlantDisplayName</h2>
-                    <p class="text-muted mb-3">ZIP code: @Model.Recommendation.ZipCode</p>
-                    <p class="display-6">@Model.Recommendation.NetNeedInches.ToString("0.00") in</p>
-                    @if (Model.WaterStatusMessage is not null)
-                    {
-                        <p class="lead" role="status">@Model.WaterStatusMessage.Message</p>
-                    }
-                    <p class="mb-0">@Model.Recommendation.Explanation</p>
-                </div>
-            </div>
+            <section class="plantwise-results"
+                     aria-labelledby="recommendation-heading">
 
-            <div class="card mt-3">
-                <div class="card-body">
-                    <h3 class="h5">How this was calculated</h3>
-                    <dl class="row mb-0">
-                        <dt class="col-sm-7">Evapotranspiration</dt>
-                        <dd class="col-sm-5">@Model.Recommendation.EvapotranspirationInches.ToString("0.00") in</dd>
-                        <dt class="col-sm-7">Plant water factor</dt>
-                        <dd class="col-sm-5">@Model.Recommendation.PlantFactor.ToString("0.00")</dd>
-                        <dt class="col-sm-7">Gross water need</dt>
-                        <dd class="col-sm-5">@Model.Recommendation.GrossNeedInches.ToString("0.00") in</dd>
-                        <dt class="col-sm-7">Rainfall</dt>
-                        <dd class="col-sm-5">− @Model.Recommendation.RainfallInches.ToString("0.00") in</dd>
-                        <dt class="col-sm-7">Net watering need</dt>
-                        <dd class="col-sm-5">@Model.Recommendation.NetNeedInches.ToString("0.00") in</dd>
-                    </dl>
+                <header class="plantwise-results-header">
+
+                    <p class="plantwise-results-eyebrow">
+                        YOUR PERSONALIZED WATERING GUIDE
+                    </p>
+
+                    <h2 id="recommendation-heading">
+                        Watering recommendation.
+                    </h2>
+
+                    <p>
+                        @Model.Recommendation.PlantDisplayName
+                        &middot; ZIP code @Model.Recommendation.ZipCode
+                    </p>
+
+                </header>
+
+                <div class="plantwise-results-grid">
+
+                    <!-- Recommended watering amount -->
+
+                    <article class="plantwise-result-card">
+
+                        <div class="plantwise-result-icon"
+                             aria-hidden="true">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="32"
+                                 height="32"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.5"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M12 22a7 7 0 0 0 7-7c0-4-7-11-7-11S5 11 5 15a7 7 0 0 0 7 7Z" />
+
+                            </svg>
+
+                        </div>
+
+                        <h3 class="plantwise-result-plant">
+                            @Model.Recommendation.PlantDisplayName
+                        </h3>
+
+                        <p class="plantwise-result-label">
+                            Recommended watering amount
+                        </p>
+
+                        <div class="plantwise-result-amount">
+                            @Model.Recommendation.NetNeedInches.ToString("0.00")
+                            <span>inches</span>
+                        </div>
+
+                        @if (Model.WaterStatusMessage is not null)
+                        {
+                            <div class="plantwise-result-status"
+                                 role="status">
+
+                                @Model.WaterStatusMessage.Message
+
+                            </div>
+                        }
+
+                        <p class="plantwise-result-explanation">
+                            @Model.Recommendation.Explanation
+                        </p>
+
+                    </article>
+
+                    <!-- Calculation breakdown -->
+
+                    <article class="plantwise-calculation-card">
+
+                        <h3>How this was calculated</h3>
+
+                        <p class="plantwise-calculation-description">
+                            Understanding your plant's water needs.
+                        </p>
+
+                        <dl class="plantwise-calculation-list">
+
+                            <div class="plantwise-calculation-row">
+
+                                <dt>Evapotranspiration</dt>
+
+                                <dd>
+                                    @Model.Recommendation.EvapotranspirationInches.ToString("0.00") in
+                                </dd>
+
+                            </div>
+
+                            <div class="plantwise-calculation-row">
+
+                                <dt>Plant water factor</dt>
+
+                                <dd>
+                                    @Model.Recommendation.PlantFactor.ToString("0.00")
+                                </dd>
+
+                            </div>
+
+                            <div class="plantwise-calculation-row">
+
+                                <dt>Gross water need</dt>
+
+                                <dd>
+                                    @Model.Recommendation.GrossNeedInches.ToString("0.00") in
+                                </dd>
+
+                            </div>
+
+                            <div class="plantwise-calculation-row">
+
+                                <dt>Rainfall</dt>
+
+                                <dd>
+                                    − @Model.Recommendation.RainfallInches.ToString("0.00") in
+                                </dd>
+
+                            </div>
+
+                            <div class="plantwise-calculation-row plantwise-calculation-total">
+
+                                <dt>Net watering need</dt>
+
+                                <dd>
+                                    @Model.Recommendation.NetNeedInches.ToString("0.00") in
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+                    </article>
+
                 </div>
-            </div>
+
+            </section>
         }
+
     </div>
 </section>
 

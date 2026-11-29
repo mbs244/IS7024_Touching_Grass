@@ -1,15 +1,114 @@
+
 @page
 @model Touching_Grass.Pages.Account.ProfileModel
 @attribute [Microsoft.AspNetCore.Authorization.Authorize]
-@{ ViewData["Title"] = "Plantwise - My Profile"; }
-<h1>Profile</h1>
-@if (ViewData["Success"] is string success) { <div class="alert alert-success">@success</div> }
-<form method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-    <label asp-for="DefaultZipCode"></label>
-    <input asp-for="DefaultZipCode" class="form-control" inputmode="numeric" autocomplete="postal-code" aria-describedby="zip-help" />
-    <div id="zip-help" class="form-text">Enter a supported five-digit USA ZIP code.</div>
-    <span asp-validation-for="DefaultZipCode" class="text-danger"></span>
-    <button type="submit" class="btn btn-primary mt-3">Save</button>
-</form>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+@{
+    ViewData["Title"] = "PlantWise - My Profile";
+}
+
+<section class="plantwise-profile-page">
+
+    <header class="plantwise-profile-header">
+        <p class="plantwise-profile-eyebrow">
+            YOUR ACCOUNT SETTINGS
+        </p>
+
+        <h1>My profile.</h1>
+
+        <p>
+            Personalize your PlantWise experience
+            and manage your preferences.
+        </p>
+    </header>
+
+    <div class="plantwise-profile-card">
+
+        <div class="plantwise-profile-card-header">
+
+            <div class="plantwise-profile-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="32"
+                     height="32"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+            </div>
+
+            <div>
+                <h2>Location preferences</h2>
+                <p>Manage your default location.</p>
+            </div>
+
+        </div>
+
+        @if (ViewData["Success"] is string success)
+        {
+            <div class="alert alert-success" role="status">
+                @success
+            </div>
+        }
+
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"
+                 role="alert"></div>
+
+            <div class="mb-4">
+
+                <label asp-for="DefaultZipCode"
+                       class="form-label">
+                    Default ZIP code
+                </label>
+
+                <input asp-for="DefaultZipCode"
+                       class="form-control"
+                       inputmode="numeric"
+                       autocomplete="postal-code"
+                       placeholder="e.g. 45202"
+                       aria-describedby="zip-help" />
+
+                <div id="zip-help" class="form-text">
+                    Enter a supported five-digit USA ZIP code.
+                </div>
+
+                <span asp-validation-for="DefaultZipCode"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="plantwise-profile-note">
+                <h3>Why your location matters</h3>
+                <p>
+                    PlantWise uses your location and local weather
+                    conditions to provide personalized watering
+                    guidance for your plants.
+                </p>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100">
+                Save preferences
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="plantwise-profile-back">
+        <a asp-page="/MyPlants/Index">
+            ← Back to my plants
+        </a>
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
