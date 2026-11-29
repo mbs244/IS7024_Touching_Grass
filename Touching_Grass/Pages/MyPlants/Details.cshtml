@@ -1,6 +1,252 @@
+
 @page
 @model Touching_Grass.Pages.MyPlants.DetailsModel
 @attribute [Microsoft.AspNetCore.Authorization.Authorize]
-@{ ViewData["Title"] = "Saved plant recommendation"; }
-<h1>Saved plant recommendation</h1>
-@if (Model.ErrorMessage is not null) { <div class="alert alert-warning">@Model.ErrorMessage</div><a asp-page="/Account/Profile">Update profile</a> } else if (Model.Recommendation is not null) { <h2>@Model.Recommendation.PlantDisplayName</h2><p>ZIP code: @Model.Recommendation.ZipCode</p><p class="display-6">@Model.Recommendation.NetNeedInches.ToString("0.00") in</p><p>@Model.Recommendation.Explanation</p> }
+
+@{
+    ViewData["Title"] = "Saved plant recommendation";
+}
+
+<style>
+    .plant-details-page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 15px 60px;
+        color: #244b35;
+    }
+
+    .plant-details-back {
+        display: inline-block;
+        color: #356348;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 28px;
+    }
+
+    .plant-details-back:hover {
+        color: #183e29;
+        text-decoration: underline;
+    }
+
+    .plant-details-eyebrow {
+        color: #64836c;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .plant-details-heading {
+        font-size: clamp(30px, 5vw, 44px);
+        font-weight: 700;
+        color: #244b35;
+        margin-bottom: 12px;
+    }
+
+    .plant-details-subtitle {
+        color: #68776b;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 32px;
+    }
+
+    .plant-details-card {
+        background: #ffffff;
+        border: 1px solid #dfe7dc;
+        border-radius: 20px;
+        padding: clamp(20px, 4vw, 36px);
+        box-shadow: 0 8px 30px rgba(36, 75, 53, 0.06);
+    }
+
+    .plant-details-name {
+        font-size: 26px;
+        font-weight: 700;
+        color: #244b35;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .plant-details-location {
+        display: inline-block;
+        background: #f0f4ed;
+        color: #56715d;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .plant-watering-card {
+        background: #eaf2e7;
+        border: 1px solid #dce8d7;
+        border-radius: 16px;
+        text-align: center;
+        padding: 32px 20px;
+        margin-bottom: 28px;
+    }
+
+    .plant-watering-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #52755a;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .plant-watering-value {
+        font-size: 52px;
+        font-weight: 700;
+        color: #244b35;
+        line-height: 1.2;
+        margin-bottom: 8px;
+    }
+
+    .plant-watering-description {
+        color: #68776b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .plant-explanation-heading {
+        font-size: 19px;
+        font-weight: 700;
+        color: #244b35;
+        margin-bottom: 12px;
+    }
+
+    .plant-explanation-text {
+        background: #f7f9f5;
+        border-left: 4px solid #82a17d;
+        border-radius: 8px;
+        padding: 18px;
+        color: #586b5c;
+        line-height: 1.8;
+        margin-bottom: 28px;
+    }
+
+    .plant-details-button {
+        display: inline-block;
+        background: #28583d;
+        color: #ffffff;
+        padding: 13px 24px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+        transition: background 0.2s ease;
+    }
+
+    .plant-details-button:hover {
+        background: #1d422e;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .plant-details-warning {
+        background: #fff9ed;
+        border: 1px solid #e9d9b4;
+        border-radius: 12px;
+        padding: 20px;
+        color: #80632e;
+        margin-bottom: 24px;
+    }
+
+    .plant-details-footer {
+        text-align: center;
+        color: #7b897c;
+        font-size: 14px;
+        margin-top: 30px;
+    }
+</style>
+
+<section class="plant-details-page">
+
+    <a asp-page="/MyPlants/Index"
+       class="plant-details-back">
+        &larr; Back to My Plants
+    </a>
+
+    <p class="plant-details-eyebrow">
+        PlantWise / My Plants
+    </p>
+
+    <h1 class="plant-details-heading">
+        Your plant's watering guide.
+    </h1>
+
+    <p class="plant-details-subtitle">
+        Personalized watering recommendations for your saved plant.
+    </p>
+
+    @if (Model.ErrorMessage is not null)
+    {
+        <div class="plant-details-card">
+
+            <div class="plant-details-warning" role="alert">
+                <h2 class="h5 fw-bold">
+                    Recommendation unavailable
+                </h2>
+
+                <p class="mb-0">
+                    @Model.ErrorMessage
+                </p>
+            </div>
+
+            <a asp-page="/Account/Profile"
+               class="plant-details-button">
+                Update profile
+            </a>
+
+        </div>
+    }
+    else if (Model.Recommendation is not null)
+    {
+        <div class="plant-details-card">
+
+            <h2 class="plant-details-name">
+                @Model.Recommendation.PlantDisplayName
+            </h2>
+
+            <span class="plant-details-location">
+                ZIP code: @Model.Recommendation.ZipCode
+            </span>
+
+            <div class="plant-watering-card">
+
+                <p class="plant-watering-label">
+                    Recommended watering
+                </p>
+
+                <div class="plant-watering-value">
+                    @Model.Recommendation.NetNeedInches.ToString("0.00") in
+                </div>
+
+                <p class="plant-watering-description">
+                    Net watering need
+                </p>
+
+            </div>
+
+            <h3 class="plant-explanation-heading">
+                Understanding your recommendation
+            </h3>
+
+            <div class="plant-explanation-text">
+                @Model.Recommendation.Explanation
+            </div>
+
+            <a asp-page="/MyPlants/Index"
+               class="plant-details-button">
+                Back to My Plants
+            </a>
+
+        </div>
+    }
+
+    <p class="plant-details-footer">
+        Water smarter. Grow better.
+    </p>
+
+</section>

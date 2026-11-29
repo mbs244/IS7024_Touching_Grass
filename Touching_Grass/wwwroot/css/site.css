@@ -1,492 +1,2117 @@
+
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
 .plantwise-app {
-  background: linear-gradient(180deg, #f6faf6 0%, #ffffff 22rem);
-  color: #223228;
+    background: linear-gradient(180deg, #f6faf6 0%, #ffffff 22rem);
+    color: #223228;
 }
 
 .plantwise-navbar {
-  background: rgba(255, 255, 255, 0.97);
-  border-bottom-color: rgba(111, 151, 111, 0.28) !important;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom-color: rgba(111, 151, 111, 0.28) !important;
 }
 
 .plantwise-brand {
-  align-items: center;
-  color: #204f32 !important;
-  display: inline-flex;
-  font-weight: 700;
-  gap: 0.55rem;
-  letter-spacing: 0.01em;
+    align-items: center;
+    color: #204f32 !important;
+    display: inline-flex;
+    font-weight: 700;
+    gap: 0.55rem;
+    letter-spacing: 0.01em;
 }
 
-.plantwise-brand:hover,
-.plantwise-brand:focus-visible {
-  color: #173a25 !important;
-}
+    .plantwise-brand:hover,
+    .plantwise-brand:focus-visible {
+        color: #173a25 !important;
+    }
 
 .plantwise-brand__logo {
-  border-radius: 0.4rem;
-  height: 2rem;
-  object-fit: contain;
-  width: auto;
+    border-radius: 0.4rem;
+    height: 2rem;
+    object-fit: contain;
+    width: auto;
 }
 
 .plantwise-brand__text {
-  line-height: 1;
+    line-height: 1;
 }
 
 .plantwise-nav-link {
-  color: #234029 !important;
-  font-weight: 500;
+    color: #234029 !important;
+    font-weight: 500;
 }
 
-.plantwise-nav-link:hover,
-.plantwise-nav-link:focus-visible {
-  color: #173a25 !important;
-}
+    .plantwise-nav-link:hover,
+    .plantwise-nav-link:focus-visible {
+        color: #173a25 !important;
+    }
 
 .plantwise-main {
-  min-height: calc(100vh - 12.5rem);
+    min-height: calc(100vh - 12.5rem);
 }
 
 .plantwise-footer {
-  background-color: rgba(242, 245, 238, 0.92);
+    background-color: rgba(242, 245, 238, 0.92);
 }
 
-.plantwise-footer a {
-  color: #1d603f;
-}
+    .plantwise-footer a {
+        color: #1d603f;
+    }
 
-.plantwise-footer a:hover,
-.plantwise-footer a:focus-visible {
-  color: #173a25;
-}
+        .plantwise-footer a:hover,
+        .plantwise-footer a:focus-visible {
+            color: #173a25;
+        }
 
 .plantwise-page-brand {
-  align-items: center;
-  color: #204f32;
-  display: inline-flex;
-  font-weight: 700;
-  gap: 0.6rem;
+    align-items: center;
+    color: #204f32;
+    display: inline-flex;
+    font-weight: 700;
+    gap: 0.6rem;
 }
 
 .plantwise-page-brand__logo {
-  border-radius: 0.45rem;
-  height: 2.25rem;
-  object-fit: contain;
-  width: auto;
+    border-radius: 0.45rem;
+    height: 2.25rem;
+    object-fit: contain;
+    width: auto;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
 }
 
 .plantwise-homepage {
-  --plantwise-forest: #204f32;
-  --plantwise-deep: #173a25;
-  --plantwise-sage: #dce8d9;
-  --plantwise-pale: #f2f5ee;
-  --plantwise-cream: #fafbf7;
-  --plantwise-ink: #26342b;
-  background:
-    radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.8), transparent 22rem),
-    linear-gradient(135deg, var(--plantwise-pale) 0%, var(--plantwise-cream) 58%, #fff 100%);
-  color: var(--plantwise-ink);
-  overflow: hidden;
-  padding: clamp(1rem, 2vw, 1.75rem) 0 2.25rem;
-  position: relative;
+    --plantwise-forest: #204f32;
+    --plantwise-deep: #173a25;
+    --plantwise-sage: #dce8d9;
+    --plantwise-pale: #f2f5ee;
+    --plantwise-cream: #fafbf7;
+    --plantwise-ink: #26342b;
+    background: radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.8), transparent 22rem), linear-gradient(135deg, var(--plantwise-pale) 0%, var(--plantwise-cream) 58%, #fff 100%);
+    color: var(--plantwise-ink);
+    overflow: hidden;
+    padding: clamp(1rem, 2vw, 1.75rem) 0 2.25rem;
+    position: relative;
 }
 
-.plantwise-homepage::before,
-.plantwise-homepage::after {
-  border: 2px solid rgba(112, 150, 112, 0.28);
-  border-radius: 100% 0 100% 0;
-  content: "";
-  height: 7rem;
-  pointer-events: none;
-  position: absolute;
-  width: 3rem;
-}
+    .plantwise-homepage::before,
+    .plantwise-homepage::after {
+        border: 2px solid rgba(112, 150, 112, 0.28);
+        border-radius: 100% 0 100% 0;
+        content: "";
+        height: 7rem;
+        pointer-events: none;
+        position: absolute;
+        width: 3rem;
+    }
 
-.plantwise-homepage::before {
-  bottom: 1rem;
-  left: -1rem;
-  transform: rotate(-35deg);
-}
+    .plantwise-homepage::before {
+        bottom: 1rem;
+        left: -1rem;
+        transform: rotate(-35deg);
+    }
 
-.plantwise-homepage::after {
-  bottom: -1rem;
-  left: 3rem;
-  transform: rotate(20deg);
-}
+    .plantwise-homepage::after {
+        bottom: -1rem;
+        left: 3rem;
+        transform: rotate(20deg);
+    }
 
 .plantwise-homepage__brand {
-  margin: 0 auto;
-  max-width: 70rem;
-  padding: 0 0.75rem;
-  text-align: left;
+    margin: 0 auto;
+    max-width: 70rem;
+    padding: 0 0.75rem;
+    text-align: left;
 }
 
 .plantwise-homepage__logo {
-  color: var(--plantwise-forest);
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  margin-bottom: 0.15rem !important;
+    color: var(--plantwise-forest);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.15rem !important;
 }
 
-.plantwise-homepage__logo::before {
-  border: 0.14rem solid #719a70;
-  border-radius: 100% 0 100% 0;
-  content: "";
-  display: inline-block;
-  height: 1rem;
-  margin-right: 0.55rem;
-  transform: rotate(-35deg);
-  vertical-align: 0.05em;
-  width: 0.62rem;
-}
+    .plantwise-homepage__logo::before {
+        border: 0.14rem solid #719a70;
+        border-radius: 100% 0 100% 0;
+        content: "";
+        display: inline-block;
+        height: 1rem;
+        margin-right: 0.55rem;
+        transform: rotate(-35deg);
+        vertical-align: 0.05em;
+        width: 0.62rem;
+    }
 
 .plantwise-homepage__tagline {
-  color: #527254;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+    color: #527254;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
 }
 
 .plantwise-homepage__hero-layout {
-  align-items: center;
-  display: grid;
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 1.1fr);
-  margin: 0 auto;
-  max-width: 78rem;
-  min-height: 29rem;
-  padding: clamp(1rem, 2.5vw, 2rem) 0 1rem;
+    align-items: center;
+    display: grid;
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 1.1fr);
+    margin: 0 auto;
+    max-width: 78rem;
+    min-height: 29rem;
+    padding: clamp(1rem, 2.5vw, 2rem) 0 1rem;
 }
 
 .plantwise-homepage__hero-copy {
-  min-width: 0;
-  position: relative;
-  z-index: 2;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
 }
 
 .plantwise-homepage__hero {
-  max-width: 35rem;
-  padding: 0;
+    max-width: 35rem;
+    padding: 0;
 }
 
-.plantwise-homepage__hero .text-uppercase {
-  color: #527254;
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-}
+    .plantwise-homepage__hero .text-uppercase {
+        color: #527254;
+        font-size: 0.76rem;
+        letter-spacing: 0.14em;
+    }
 
-.plantwise-homepage__hero h1 {
-  color: var(--plantwise-deep);
-  font-size: clamp(2.45rem, 4.3vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
-  margin-bottom: 0.9rem;
-  max-width: 10ch;
-}
+    .plantwise-homepage__hero h1 {
+        color: var(--plantwise-deep);
+        font-size: clamp(2.45rem, 4.3vw, 4rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 0.98;
+        margin-bottom: 0.9rem;
+        max-width: 10ch;
+    }
 
-.plantwise-homepage__hero h1::after {
-  background: #8daf83;
-  content: "";
-  display: block;
-  height: 0.22rem;
-  margin-top: 1rem;
-  width: 4.25rem;
-}
+        .plantwise-homepage__hero h1::after {
+            background: #8daf83;
+            content: "";
+            display: block;
+            height: 0.22rem;
+            margin-top: 1rem;
+            width: 4.25rem;
+        }
 
-.plantwise-homepage__hero .lead {
-  color: #3e5a45;
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-  line-height: 1.45;
-  max-width: 34rem;
-}
+    .plantwise-homepage__hero .lead {
+        color: #3e5a45;
+        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+        line-height: 1.45;
+        max-width: 34rem;
+    }
 
 .plantwise-homepage__start {
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(99, 137, 101, 0.35);
-  border-radius: 1rem;
-  box-shadow: 0 1rem 2rem rgba(32, 79, 50, 0.1) !important;
-  margin-top: 1.15rem;
-  max-width: 35rem;
-  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(99, 137, 101, 0.35);
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2rem rgba(32, 79, 50, 0.1) !important;
+    margin-top: 1.15rem;
+    max-width: 35rem;
+    padding: clamp(1.15rem, 2.5vw, 1.5rem);
 }
 
 .plantwise-homepage__start-heading h2 {
-  color: var(--plantwise-forest);
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
-  font-weight: 700;
-  margin-bottom: 0.3rem;
+    color: var(--plantwise-forest);
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
 }
 
 .plantwise-homepage__start-heading p {
-  margin-bottom: 1rem;
+    margin-bottom: 1rem;
 }
 
 .plantwise-homepage__zip-field .form-label {
-  color: var(--plantwise-deep);
-  font-weight: 600;
+    color: var(--plantwise-deep);
+    font-weight: 600;
 }
 
 .plantwise-homepage__start .form-control {
-  border: 1px solid #9bb79a;
-  border-radius: 0.55rem;
-  color: var(--plantwise-ink);
-  font-size: 1rem;
-  min-height: 3rem;
+    border: 1px solid #9bb79a;
+    border-radius: 0.55rem;
+    color: var(--plantwise-ink);
+    font-size: 1rem;
+    min-height: 3rem;
 }
 
-.plantwise-homepage__start .form-control:focus {
-  border-color: var(--plantwise-forest);
-  box-shadow: 0 0 0 0.2rem rgba(32, 79, 50, 0.2);
-}
+    .plantwise-homepage__start .form-control:focus {
+        border-color: var(--plantwise-forest);
+        box-shadow: 0 0 0 0.2rem rgba(32, 79, 50, 0.2);
+    }
 
 .plantwise-homepage__start .form-text {
-  color: #536957;
+    color: #536957;
 }
 
 .plantwise-homepage__start .btn-primary {
-  background-color: var(--plantwise-forest);
-  border-color: var(--plantwise-forest);
-  border-radius: 0.55rem;
-  font-weight: 700;
-  min-height: 3rem;
-  margin-top: 0.45rem;
+    background-color: var(--plantwise-forest);
+    border-color: var(--plantwise-forest);
+    border-radius: 0.55rem;
+    font-weight: 700;
+    min-height: 3rem;
+    margin-top: 0.45rem;
 }
 
-.plantwise-homepage__start .btn-primary:hover,
-.plantwise-homepage__start .btn-primary:active {
-  background-color: var(--plantwise-deep);
-  border-color: var(--plantwise-deep);
-}
+    .plantwise-homepage__start .btn-primary:hover,
+    .plantwise-homepage__start .btn-primary:active {
+        background-color: var(--plantwise-deep);
+        border-color: var(--plantwise-deep);
+    }
 
-.plantwise-homepage__start .btn-primary:focus-visible,
-.plantwise-homepage__start .form-control:focus-visible {
-  outline: 0.2rem solid #258cfb;
-  outline-offset: 0.15rem;
-}
+    .plantwise-homepage__start .btn-primary:focus-visible,
+    .plantwise-homepage__start .form-control:focus-visible {
+        outline: 0.2rem solid #258cfb;
+        outline-offset: 0.15rem;
+    }
 
 .plantwise-homepage__hero-image {
-  align-self: stretch;
-  display: flex;
-  justify-content: flex-end;
-  margin: 0;
-  min-height: 27rem;
-  position: relative;
+    align-self: stretch;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    min-height: 27rem;
+    position: relative;
 }
 
-.plantwise-homepage__hero-image::before {
-  background: rgba(137, 169, 127, 0.24);
-  border-radius: 50%;
-  bottom: 3rem;
-  content: "";
-  height: 12rem;
-  left: -2rem;
-  position: absolute;
-  width: 12rem;
-}
+    .plantwise-homepage__hero-image::before {
+        background: rgba(137, 169, 127, 0.24);
+        border-radius: 50%;
+        bottom: 3rem;
+        content: "";
+        height: 12rem;
+        left: -2rem;
+        position: absolute;
+        width: 12rem;
+    }
 
-.plantwise-homepage__hero-image img {
-  aspect-ratio: 0.88;
-  border: 0.65rem solid rgba(255, 255, 255, 0.72);
-  border-radius: 50% 50% 48% 52%;
-  box-shadow: 0 1.5rem 3rem rgba(32, 79, 50, 0.2);
-  height: min(34rem, 48vw);
-  max-height: 34rem;
-  max-width: 100%;
-  object-fit: cover;
-  object-position: 58% center;
-  position: relative;
-  transform: translateX(3vw);
-  width: min(31rem, 43vw);
-  z-index: 1;
-}
+    .plantwise-homepage__hero-image img {
+        aspect-ratio: 0.88;
+        border: 0.65rem solid rgba(255, 255, 255, 0.72);
+        border-radius: 50% 50% 48% 52%;
+        box-shadow: 0 1.5rem 3rem rgba(32, 79, 50, 0.2);
+        height: min(34rem, 48vw);
+        max-height: 34rem;
+        max-width: 100%;
+        object-fit: cover;
+        object-position: 58% center;
+        position: relative;
+        transform: translateX(3vw);
+        width: min(31rem, 43vw);
+        z-index: 1;
+    }
 
 .plantwise-homepage__how-it-works {
-  margin: 0 auto;
-  max-width: 78rem;
-  padding: 1.25rem 0 0 !important;
-  position: relative;
-  z-index: 2;
+    margin: 0 auto;
+    max-width: 78rem;
+    padding: 1.25rem 0 0 !important;
+    position: relative;
+    z-index: 2;
 }
 
-.plantwise-homepage__how-it-works h2 {
-  color: var(--plantwise-forest);
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-  font-weight: 700;
-}
+    .plantwise-homepage__how-it-works h2 {
+        color: var(--plantwise-forest);
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        font-weight: 700;
+    }
 
-.plantwise-homepage__how-it-works > .text-center .lead {
-  color: #5b715d;
-}
+    .plantwise-homepage__how-it-works > .text-center .lead {
+        color: #5b715d;
+    }
 
-.plantwise-homepage__how-it-works article {
-  background: rgba(220, 232, 217, 0.86);
-  border: 1px solid rgba(111, 151, 111, 0.35);
-  border-radius: 1rem;
-  box-shadow: 0 0.6rem 1.5rem rgba(32, 79, 50, 0.08);
-  height: 100%;
-  padding: 1.5rem;
-  position: relative;
-}
+    .plantwise-homepage__how-it-works article {
+        background: rgba(220, 232, 217, 0.86);
+        border: 1px solid rgba(111, 151, 111, 0.35);
+        border-radius: 1rem;
+        box-shadow: 0 0.6rem 1.5rem rgba(32, 79, 50, 0.08);
+        height: 100%;
+        padding: 1.5rem;
+        position: relative;
+    }
 
-.plantwise-homepage__how-it-works article::before {
-  border: 0.12rem solid #7fa687;
-  border-radius: 100% 0 100% 0;
-  content: "";
-  height: 0.85rem;
-  opacity: 0.8;
-  position: absolute;
-  right: 1.25rem;
-  top: 1.25rem;
-  transform: rotate(25deg);
-  width: 0.55rem;
-}
+        .plantwise-homepage__how-it-works article::before {
+            border: 0.12rem solid #7fa687;
+            border-radius: 100% 0 100% 0;
+            content: "";
+            height: 0.85rem;
+            opacity: 0.8;
+            position: absolute;
+            right: 1.25rem;
+            top: 1.25rem;
+            transform: rotate(25deg);
+            width: 0.55rem;
+        }
 
-.plantwise-homepage__how-it-works article .h5 {
-  color: var(--plantwise-forest);
-  font-weight: 700;
-}
+        .plantwise-homepage__how-it-works article .h5 {
+            color: var(--plantwise-forest);
+            font-weight: 700;
+        }
 
 @media (max-width: 991.98px) {
-  .plantwise-homepage__hero-layout {
-    gap: 2rem;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
-  }
+    .plantwise-homepage__hero-layout {
+        gap: 2rem;
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
+    }
 
-  .plantwise-homepage__hero h1 {
-    font-size: clamp(2.5rem, 5vw, 3.6rem);
-  }
+    .plantwise-homepage__hero h1 {
+        font-size: clamp(2.5rem, 5vw, 3.6rem);
+    }
 
-  .plantwise-homepage__hero-image {
-    min-height: 25rem;
-  }
+    .plantwise-homepage__hero-image {
+        min-height: 25rem;
+    }
 
-  .plantwise-homepage__hero-image img {
-    height: min(30rem, 55vw);
-    transform: translateX(2vw);
-    width: min(27rem, 50vw);
-  }
+        .plantwise-homepage__hero-image img {
+            height: min(30rem, 55vw);
+            transform: translateX(2vw);
+            width: min(27rem, 50vw);
+        }
 }
 
 @media (max-width: 767.98px) {
-  .plantwise-homepage {
-    padding-top: 1.25rem;
-  }
+    .plantwise-homepage {
+        padding-top: 1.25rem;
+    }
 
-  .plantwise-homepage__brand {
-    text-align: center;
-  }
+    .plantwise-homepage__brand {
+        text-align: center;
+    }
 
-  .plantwise-homepage__hero-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    min-height: 0;
-    padding: 2rem 0 1rem;
-  }
+    .plantwise-homepage__hero-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-height: 0;
+        padding: 2rem 0 1rem;
+    }
 
-  .plantwise-homepage__hero-copy {
-    order: 1;
-    width: 100%;
-  }
+    .plantwise-homepage__hero-copy {
+        order: 1;
+        width: 100%;
+    }
 
-  .plantwise-homepage__hero {
-    max-width: 42rem;
-  }
+    .plantwise-homepage__hero {
+        max-width: 42rem;
+    }
 
-  .plantwise-homepage__hero h1 {
-    max-width: 12ch;
-  }
+        .plantwise-homepage__hero h1 {
+            max-width: 12ch;
+        }
 
-  .plantwise-homepage__start {
-    margin-top: 1.35rem;
-    max-width: none;
-  }
+    .plantwise-homepage__start {
+        margin-top: 1.35rem;
+        max-width: none;
+    }
 
-  .plantwise-homepage__hero-image {
-    min-height: 0;
-    order: 2;
-    width: 100%;
-  }
+    .plantwise-homepage__hero-image {
+        min-height: 0;
+        order: 2;
+        width: 100%;
+    }
 
-  .plantwise-homepage__hero-image img {
-    aspect-ratio: 1 / 0.82;
-    border-width: 0.45rem;
-    height: auto;
-    max-height: none;
-    transform: none;
-    width: min(100%, 30rem);
-  }
+        .plantwise-homepage__hero-image img {
+            aspect-ratio: 1 / 0.82;
+            border-width: 0.45rem;
+            height: auto;
+            max-height: none;
+            transform: none;
+            width: min(100%, 30rem);
+        }
 
-  .plantwise-homepage__how-it-works {
-    padding-top: 1rem !important;
-  }
+    .plantwise-homepage__how-it-works {
+        padding-top: 1rem !important;
+    }
 }
 
 @media (max-width: 575.98px) {
-  .plantwise-homepage__hero h1 {
-    font-size: clamp(2.35rem, 12vw, 3.15rem);
-  }
+    .plantwise-homepage__hero h1 {
+        font-size: clamp(2.35rem, 12vw, 3.15rem);
+    }
 
-  .plantwise-homepage__hero-image {
-    justify-content: center;
-  }
+    .plantwise-homepage__hero-image {
+        justify-content: center;
+    }
 
-  .plantwise-homepage__hero-image::before {
-    bottom: -1rem;
-    left: 0;
-  }
+        .plantwise-homepage__hero-image::before {
+            bottom: -1rem;
+            left: 0;
+        }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .plantwise-homepage *,
-  .plantwise-homepage *::before,
-  .plantwise-homepage *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+    .plantwise-homepage *,
+    .plantwise-homepage *::before,
+    .plantwise-homepage *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
 
 #plant-suggestions {
-  max-height: 16rem;
-  overflow-y: auto;
+    max-height: 16rem;
+    overflow-y: auto;
 }
 
 .plantwise-suggestion-item {
-  cursor: pointer;
+    cursor: pointer;
+}
+/* Homepage photograph styling */
+
+.plantwise-homepage__hero-image img {
+    border-radius: 16px;
+    border: none;
+    transform: none;
+}
+
+/* Remove the decorative green circle */
+
+.plantwise-homepage__hero-image::before {
+    display: none;
+}
+/* Homepage layout refinement */
+
+.plantwise-homepage {
+    background: transparent;
+    padding: 2.5rem 0 3rem;
+}
+
+    /* Remove decorative leaf outlines */
+
+    .plantwise-homepage::before,
+    .plantwise-homepage::after {
+        display: none;
+    }
+
+/* Balance the photograph and form */
+
+.plantwise-homepage__hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+}
+
+.plantwise-homepage__hero {
+    max-width: 100%;
+}
+
+    .plantwise-homepage__hero h1 {
+        max-width: 12ch;
+        line-height: 1.05;
+    }
+
+    .plantwise-homepage__hero .lead {
+        line-height: 1.6;
+        font-size: 1.1rem;
+    }
+
+.plantwise-homepage__hero-image {
+    align-self: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+    .plantwise-homepage__hero-image img {
+        width: 100%;
+        height: 34rem;
+        border-radius: 16px;
+        border: none;
+        transform: none;
+        object-fit: cover;
+    }
+
+/* Refine the watering form */
+
+.plantwise-homepage__start {
+    max-width: 100%;
+    background: #ffffff;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(32, 79, 50, 0.08) !important;
+}
+
+    .plantwise-homepage__start .form-label {
+        color: #173a25;
+        font-weight: 600;
+    }
+
+    .plantwise-homepage__start .form-control::placeholder {
+        color: #758579;
+        font-size: 0.95rem;
+    }
+
+/* Mobile layout */
+
+@media (max-width: 767.98px) {
+    .plantwise-homepage {
+        padding: 1.5rem 0 2rem;
+    }
+
+    .plantwise-homepage__hero-layout {
+        gap: 2rem;
+    }
+
+    .plantwise-homepage__hero-image img {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+}
+/* Navigation refinement */
+
+.plantwise-navbar {
+    padding: 1rem 0;
+    border-bottom: 1px solid #dce6d5;
+}
+
+.plantwise-brand {
+    font-size: 1.35rem;
+}
+
+.plantwise-brand__logo {
+    height: 2.5rem;
+}
+
+.plantwise-nav-menu,
+.plantwise-account-nav {
+    gap: 0.75rem;
+}
+
+.plantwise-navbar .plantwise-register-btn {
+    background-color: #204f32;
+    color: #ffffff !important;
+    padding: 0.65rem 1.15rem;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+    .plantwise-navbar .plantwise-register-btn:hover {
+        background-color: #173a25;
+    }
+
+.plantwise-navbar .plantwise-nav-link:hover {
+    background-color: #edf3ea;
+    border-radius: 6px;
+}
+
+/* Footer refinement */
+
+body.plantwise-app {
+    margin-bottom: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.plantwise-content {
+    flex: 1;
+}
+
+.plantwise-main {
+    min-height: 0;
+}
+
+.plantwise-footer {
+    position: static !important;
+    margin-top: auto;
+    padding: 1.5rem 0;
+    background-color: #edf2e9;
+    border-top: 1px solid #dce6d5;
+    line-height: 1.6;
+}
+
+.plantwise-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.plantwise-footer-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #204f32;
+}
+
+.plantwise-footer-brand p {
+    font-size: 0.85rem;
+    color: #536957;
+    margin: 0.25rem 0 0;
+}
+
+.plantwise-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+    color: #536957;
+}
+
+    .plantwise-footer-links a {
+        text-decoration: none;
+    }
+
+        .plantwise-footer-links a:hover {
+            text-decoration: underline;
+        }
+
+@media (max-width: 767.98px) {
+    .plantwise-footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* =========================================
+   PLANT SEARCH PAGE
+   ========================================= */
+
+.plantwise-search-page {
+    max-width: 65rem;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+}
+
+/* Page heading */
+
+.plantwise-search-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.plantwise-search-eyebrow {
+    color: #527254;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-search-header h1 {
+    color: #173a25;
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-search-description {
+    color: #536957;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 38rem;
+    margin: 0 auto;
+}
+
+/* Search card */
+
+.plantwise-search-card {
+    background: #ffffff;
+    border: 1px solid #c5d6c2;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(32, 79, 50, 0.08);
+    max-width: 50rem;
+    margin: 0 auto 2.5rem;
+}
+
+    .plantwise-search-card .form-label {
+        color: #173a25;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+    }
+
+.plantwise-search-input-row {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.plantwise-search-card .form-control {
+    border: 1px solid #9bb79a;
+    border-radius: 8px;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    min-width: 0;
+}
+
+    .plantwise-search-card .form-control:focus {
+        border-color: #204f32;
+        box-shadow: 0 0 0 0.2rem rgba(32, 79, 50, 0.15);
+    }
+
+    .plantwise-search-card .form-control::placeholder {
+        color: #758579;
+    }
+
+.plantwise-search-card .btn-primary {
+    background-color: #204f32;
+    border-color: #204f32;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .plantwise-search-card .btn-primary:hover {
+        background-color: #173a25;
+        border-color: #173a25;
+    }
+
+.plantwise-search-card .form-text {
+    color: #536957;
+    margin-top: 0.65rem;
+}
+
+.plantwise-search-card .mb-3 {
+    margin-bottom: 0 !important;
+}
+
+/* Search results */
+
+.plantwise-search-results {
+    margin-top: 3rem;
+}
+
+.plantwise-results-header {
+    margin-bottom: 1.25rem;
+}
+
+    .plantwise-results-header h2 {
+        color: #173a25;
+        font-size: 1.75rem;
+        font-weight: 700;
+    }
+
+    .plantwise-results-header p {
+        color: #536957;
+        margin-bottom: 0;
+    }
+
+.plantwise-results-card {
+    background: white;
+    border: 1px solid #c5d6c2;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(32, 79, 50, 0.06);
+}
+
+/* Results table */
+
+.plantwise-results-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+    .plantwise-results-table thead th {
+        background-color: #e5ede1;
+        color: #173a25;
+        font-weight: 600;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #c5d6c2;
+    }
+
+    .plantwise-results-table tbody td {
+        padding: 1.15rem 1.25rem;
+        border-bottom: 1px solid #edf2e9;
+    }
+
+    .plantwise-results-table tbody tr:hover td {
+        background-color: #f6faf6;
+    }
+
+.plantwise-common-name {
+    color: #204f32;
+    font-weight: 600;
+}
+
+.plantwise-scientific-name {
+    color: #536957;
+    font-style: italic;
+}
+
+.plantwise-water-factor {
+    display: inline-block;
+    background-color: #e5ede1;
+    color: #204f32;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.plantwise-results-table caption {
+    padding: 1rem 1.25rem;
+    color: #536957;
+    font-size: 0.85rem;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767.98px) {
+
+    .plantwise-search-page {
+        padding: 2rem 0;
+    }
+
+    .plantwise-search-card {
+        padding: 1.25rem;
+    }
+
+    .plantwise-search-input-row {
+        flex-direction: column;
+    }
+
+        .plantwise-search-input-row .btn {
+            width: 100%;
+        }
+
+    .plantwise-results-table tbody td,
+    .plantwise-results-table thead th {
+        padding: 0.85rem;
+    }
+}
+
+/* =========================================
+   ACCOUNT PAGES - SIGN IN AND REGISTER
+   ========================================= */
+
+.plantwise-auth-page {
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 3.5rem 1rem 4rem;
+}
+
+/* Page heading */
+
+.plantwise-auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.plantwise-auth-eyebrow {
+    color: #527254;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-auth-header h1 {
+    color: #173a25;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.75rem;
+}
+
+.plantwise-auth-header > p:last-child {
+    color: #536957;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* Account card */
+
+.plantwise-auth-card {
+    background-color: #ffffff;
+    border: 1px solid #c5d6c2;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(32, 79, 50, 0.08);
+}
+
+    .plantwise-auth-card h2 {
+        color: #173a25;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Form labels */
+
+    .plantwise-auth-card .form-label {
+        color: #173a25;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Input fields */
+
+    .plantwise-auth-card .form-control {
+        background-color: #ffffff;
+        border: 1px solid #9bb79a;
+        border-radius: 8px;
+        min-height: 3.25rem;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+
+        .plantwise-auth-card .form-control:focus {
+            border-color: #204f32;
+            box-shadow: 0 0 0 0.2rem rgba(32, 79, 50, 0.15);
+        }
+
+        .plantwise-auth-card .form-control::placeholder {
+            color: #758579;
+            font-size: 0.95rem;
+        }
+
+    .plantwise-auth-card .mb-3 {
+        margin-bottom: 1.25rem !important;
+    }
+
+    /* Sign in and register buttons */
+
+    .plantwise-auth-card .btn-primary {
+        background-color: #204f32;
+        border-color: #204f32;
+        border-radius: 8px;
+        min-height: 3.25rem;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+        .plantwise-auth-card .btn-primary:hover,
+        .plantwise-auth-card .btn-primary:active {
+            background-color: #173a25;
+            border-color: #173a25;
+        }
+
+/* Divider and account links */
+
+.plantwise-auth-divider {
+    height: 1px;
+    background-color: #dce6d5;
+    margin: 1.5rem 0;
+}
+
+.plantwise-auth-switch {
+    text-align: center;
+    color: #536957;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+    .plantwise-auth-switch a {
+        color: #204f32;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .plantwise-auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+/* Validation messages */
+
+.plantwise-auth-card .text-danger {
+    font-size: 0.85rem;
+}
+
+.plantwise-auth-card .field-validation-error {
+    display: block;
+    margin-top: 0.35rem;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 575.98px) {
+    .plantwise-auth-page {
+        padding: 2rem 0 3rem;
+    }
+
+    .plantwise-auth-card {
+        padding: 1.5rem;
+    }
+
+    .plantwise-auth-header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* =========================================
+   PRIVACY PAGE
+   ========================================= */
+
+.plantwise-privacy-page {
+    max-width: 55rem;
+    margin: 0 auto;
+    padding: 3.5rem 1rem 4rem;
+}
+
+/* Page heading */
+
+.plantwise-privacy-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.plantwise-privacy-eyebrow {
+    color: #527254;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-privacy-header h1 {
+    color: #173a25;
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-privacy-header > p:last-child {
+    color: #536957;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* Privacy content card */
+
+.plantwise-privacy-card {
+    background: #ffffff;
+    border: 1px solid #c5d6c2;
+    border-radius: 16px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    box-shadow: 0 8px 24px rgba(32, 79, 50, 0.08);
+}
+
+    .plantwise-privacy-card h2 {
+        color: #173a25;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+.plantwise-privacy-intro {
+    color: #536957;
+    line-height: 1.8;
+}
+
+/* Individual sections */
+
+.plantwise-privacy-section {
+    border-top: 1px solid #dce6d5;
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+    .plantwise-privacy-section h3 {
+        color: #204f32;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.85rem;
+    }
+
+    .plantwise-privacy-section p,
+    .plantwise-privacy-section li {
+        color: #536957;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .plantwise-privacy-section ul {
+        padding-left: 1.25rem;
+        margin-bottom: 0;
+    }
+
+    .plantwise-privacy-section li {
+        margin-bottom: 0.5rem;
+    }
+
+        .plantwise-privacy-section li::marker {
+            color: #527254;
+        }
+
+/* Privacy note */
+
+.plantwise-privacy-note {
+    background: #edf3ea;
+    border-left: 4px solid #719a70;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-top: 2rem;
+    color: #536957;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* Return button */
+
+.plantwise-privacy-back {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+    .plantwise-privacy-back .btn-primary {
+        background-color: #204f32;
+        border-color: #204f32;
+        border-radius: 8px;
+        padding: 0.8rem 1.5rem;
+        font-weight: 600;
+    }
+
+        .plantwise-privacy-back .btn-primary:hover {
+            background-color: #173a25;
+            border-color: #173a25;
+        }
+
+/* Mobile responsiveness */
+
+@media (max-width: 575.98px) {
+
+    .plantwise-privacy-page {
+        padding: 2rem 0 3rem;
+    }
+
+    .plantwise-privacy-card {
+        padding: 1.5rem;
+    }
+
+    .plantwise-privacy-header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* =========================================
+   MY PLANTS - PERSONAL GARDEN DASHBOARD
+   ========================================= */
+
+.plantwise-garden-page {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3.5rem 1rem 4rem;
+}
+
+/* Page heading */
+
+.plantwise-garden-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.plantwise-garden-eyebrow {
+    color: #527254;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-garden-header h1 {
+    color: #173a25;
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-garden-header > p:last-child {
+    color: #536957;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 38rem;
+    margin: 0 auto;
+}
+
+/* Empty garden */
+
+.plantwise-garden-empty {
+    background: #ffffff;
+    border: 1px solid #c5d6c2;
+    border-radius: 18px;
+    padding: 3.5rem 2rem;
+    max-width: 46rem;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(32, 79, 50, 0.08);
+}
+
+.plantwise-garden-icon {
+    width: 90px;
+    height: 90px;
+    background: #e5ede1;
+    color: #204f32;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.75rem;
+}
+
+.plantwise-garden-empty h2 {
+    color: #173a25;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.plantwise-garden-empty p {
+    color: #536957;
+    line-height: 1.8;
+    max-width: 27rem;
+    margin: 0 auto 1.75rem;
+}
+
+/* Dashboard toolbar */
+
+.plantwise-garden-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+    .plantwise-garden-toolbar h2 {
+        color: #173a25;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+    }
+
+    .plantwise-garden-toolbar p {
+        color: #536957;
+        margin-bottom: 0;
+    }
+
+/* Saved plant grid */
+
+.plantwise-garden-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+/* Individual plant cards */
+
+.plantwise-plant-card {
+    background: #ffffff;
+    border: 1px solid #c5d6c2;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 18px rgba(32, 79, 50, 0.06);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .plantwise-plant-card:hover {
+        border-color: #8daf83;
+        box-shadow: 0 8px 24px rgba(32, 79, 50, 0.1);
+    }
+
+.plantwise-plant-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.plantwise-plant-icon {
+    width: 52px;
+    height: 52px;
+    background: #e5ede1;
+    color: #204f32;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.plantwise-favorite-label {
+    background: #f5efd9;
+    color: #80621d;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+}
+
+.plantwise-plant-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+    .plantwise-plant-card h3 a {
+        color: #173a25;
+        text-decoration: none;
+    }
+
+        .plantwise-plant-card h3 a:hover {
+            text-decoration: underline;
+        }
+
+.plantwise-plant-scientific {
+    color: #627568;
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+.plantwise-plant-details {
+    color: #204f32;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-top: auto;
+    margin-bottom: 1.25rem;
+}
+
+    .plantwise-plant-details:hover {
+        text-decoration: underline;
+    }
+
+/* Plant management buttons */
+
+.plantwise-plant-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-top: 1px solid #dce6d5;
+    padding-top: 1rem;
+}
+
+    .plantwise-plant-actions form {
+        flex: 1 1 7rem;
+        margin: 0;
+    }
+
+    .plantwise-plant-actions .btn {
+        width: 100%;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 0.6rem 0.75rem;
+    }
+
+.plantwise-favorite-btn {
+    background: #edf3ea;
+    color: #204f32;
+    border: 1px solid #c5d6c2;
+}
+
+    .plantwise-favorite-btn:hover {
+        background: #dce8d9;
+        color: #173a25;
+    }
+
+.plantwise-remove-btn {
+    color: #a33c3c;
+    border-color: #dfbcbc;
+}
+
+    .plantwise-remove-btn:hover {
+        background: #a33c3c;
+        border-color: #a33c3c;
+        color: white;
+    }
+
+/* Garden primary buttons */
+
+.plantwise-garden-page .btn-primary {
+    background-color: #204f32;
+    border-color: #204f32;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+}
+
+    .plantwise-garden-page .btn-primary:hover {
+        background-color: #173a25;
+        border-color: #173a25;
+    }
+
+/* Responsive design */
+
+@media (max-width: 991.98px) {
+    .plantwise-garden-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .plantwise-garden-page {
+        padding: 2rem 0 3rem;
+    }
+
+    .plantwise-garden-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .plantwise-garden-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .plantwise-garden-empty {
+        padding: 2rem 1.25rem;
+    }
+
+        .plantwise-garden-empty h2 {
+            font-size: 1.5rem;
+        }
+}
+
+/* =========================================
+   MY PROFILE - ACCOUNT SETTINGS
+   ========================================= */
+
+.plantwise-profile-page {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 3.5rem 1rem 4rem;
+}
+
+/* Page heading */
+
+.plantwise-profile-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.plantwise-profile-eyebrow {
+    color: #527254;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-profile-header h1 {
+    color: #173a25;
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-profile-header > p:last-child {
+    color: #536957;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 38rem;
+    margin: 0 auto;
+}
+
+/* Profile settings card */
+
+.plantwise-profile-card {
+    max-width: 36rem;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #c5d6c2;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(32, 79, 50, 0.08);
+}
+
+/* Card heading */
+
+.plantwise-profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid #dce6d5;
+}
+
+.plantwise-profile-icon {
+    width: 64px;
+    height: 64px;
+    background: #e5ede1;
+    color: #204f32;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.plantwise-profile-card-header h2 {
+    color: #173a25;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.plantwise-profile-card-header p {
+    color: #627568;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* Form controls */
+
+.plantwise-profile-card .form-label {
+    color: #173a25;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.plantwise-profile-card .form-control {
+    min-height: 3.2rem;
+    border: 1px solid #9bb79a;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+}
+
+    .plantwise-profile-card .form-control:focus {
+        border-color: #204f32;
+        box-shadow: 0 0 0 0.2rem rgba(32, 79, 50, 0.15);
+    }
+
+.plantwise-profile-card .form-text {
+    color: #627568;
+    margin-top: 0.5rem;
+}
+
+/* Location information */
+
+.plantwise-profile-note {
+    background: #f0f5ed;
+    border-left: 3px solid #8daf83;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+    .plantwise-profile-note h3 {
+        color: #204f32;
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .plantwise-profile-note p {
+        color: #536957;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+/* Save button */
+
+.plantwise-profile-card .btn-primary {
+    background-color: #204f32;
+    border-color: #204f32;
+    border-radius: 8px;
+    padding: 0.85rem 1.25rem;
+    font-weight: 600;
+}
+
+    .plantwise-profile-card .btn-primary:hover {
+        background-color: #173a25;
+        border-color: #173a25;
+    }
+
+/* Back navigation */
+
+.plantwise-profile-back {
+    text-align: center;
+    margin-top: 1.75rem;
+}
+
+    .plantwise-profile-back a {
+        color: #204f32;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .plantwise-profile-back a:hover {
+            text-decoration: underline;
+        }
+
+/* Mobile responsiveness */
+
+@media (max-width: 575.98px) {
+
+    .plantwise-profile-page {
+        padding: 2rem 0 3rem;
+    }
+
+    .plantwise-profile-card {
+        padding: 1.5rem;
+    }
+
+    .plantwise-profile-card-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .plantwise-profile-icon {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* =========================================
+   WATERING RECOMMENDATION RESULTS
+   ========================================= */
+
+.plantwise-results {
+    margin: 3rem auto 2rem;
+    padding-top: 3rem;
+    border-top: 1px solid #d5e0d2;
+}
+
+/* Results heading */
+
+.plantwise-results-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.plantwise-results-eyebrow {
+    color: #527254;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-results-header h2 {
+    color: #173a25;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin-bottom: 1rem;
+}
+
+.plantwise-results-header > p:last-child {
+    color: #627568;
+    font-size: 1.05rem;
+}
+
+/* Dashboard layout */
+
+.plantwise-results-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+/* Recommendation card */
+
+.plantwise-result-card {
+    background: #f0f5ed;
+    border: 1px solid #c5d6c2;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(32, 79, 50, 0.06);
+}
+
+.plantwise-result-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dce8d9;
+    color: #204f32;
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.plantwise-result-plant {
+    color: #173a25;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.plantwise-result-label {
+    color: #536957;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.plantwise-result-amount {
+    color: #173a25;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+    .plantwise-result-amount span {
+        color: #536957;
+        font-size: 1.15rem;
+        font-weight: 500;
+        letter-spacing: 0;
+    }
+
+.plantwise-result-status {
+    background: #ffffff;
+    color: #204f32;
+    border-left: 3px solid #8daf83;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.plantwise-result-explanation {
+    color: #536957;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* Calculation card */
+
+.plantwise-calculation-card {
+    background: #ffffff;
+    border: 1px solid #c5d6c2;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(32, 79, 50, 0.06);
+}
+
+    .plantwise-calculation-card h3 {
+        color: #173a25;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.6rem;
+    }
+
+.plantwise-calculation-description {
+    color: #627568;
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+}
+
+.plantwise-calculation-list {
+    margin-bottom: 0;
+}
+
+.plantwise-calculation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid #e0e8dc;
+}
+
+    .plantwise-calculation-row dt {
+        color: #536957;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .plantwise-calculation-row dd {
+        color: #173a25;
+        font-weight: 600;
+        white-space: nowrap;
+        margin-bottom: 0;
+    }
+
+.plantwise-calculation-total {
+    background: #e5ede1;
+    border: none;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+    .plantwise-calculation-total dt,
+    .plantwise-calculation-total dd {
+        color: #173a25;
+        font-weight: 700;
+    }
+
+/* Recommendation error message */
+
+.plantwise-result-error {
+    background: #fff8e9;
+    border: 1px solid #e8d3a5;
+    border-radius: 12px;
+    color: #795b20;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+    .plantwise-result-error strong {
+        display: block;
+        margin-bottom: 0.4rem;
+    }
+
+/* Form validation styling */
+
+#watering-form .validation-summary-errors {
+    background: #fff3f1;
+    border: 1px solid #e9c3bd;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+    #watering-form .validation-summary-errors ul {
+        margin-bottom: 0;
+        padding-left: 1.25rem;
+    }
+
+#watering-form .validation-summary-valid {
+    display: none;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767.98px) {
+
+    .plantwise-results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .plantwise-results {
+        margin-top: 2rem;
+        padding-top: 2rem;
+    }
+
+    .plantwise-result-card,
+    .plantwise-calculation-card {
+        padding: 1.5rem;
+    }
+}
+
+/* =========================================
+   PLANTWISE - SAVED PLANT CARDS
+   ========================================= */
+
+.plantwise-garden-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 36px 0 24px;
+}
+
+    .plantwise-garden-toolbar h2 {
+        color: #244b35;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .plantwise-garden-toolbar p {
+        color: #68776b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+.plantwise-garden-grid {
+    display: grid;
+    grid-template-columns: repeat( auto-fill, minmax(min(100%, 280px), 1fr) );
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.plantwise-plant-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #dfe7dc;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 5px 20px rgba(36, 75, 53, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .plantwise-plant-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(36, 75, 53, 0.10);
+    }
+
+.plantwise-plant-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.plantwise-plant-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    background: #eaf2e7;
+    color: #356348;
+    border-radius: 14px;
+}
+
+.plantwise-favorite-label {
+    background: #faf1d9;
+    color: #8a6b28;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.plantwise-plant-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+    .plantwise-plant-card h3 a {
+        color: #244b35;
+        text-decoration: none;
+    }
+
+        .plantwise-plant-card h3 a:hover {
+            text-decoration: underline;
+        }
+
+.plantwise-plant-scientific {
+    color: #68776b;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
+}
+
+.plantwise-plant-details {
+    display: block;
+    background: #28583d;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 9px;
+    padding: 12px 16px;
+    margin-top: auto;
+    margin-bottom: 20px;
+    transition: background 0.2s ease;
+}
+
+    .plantwise-plant-details:hover {
+        background: #1d422e;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+.plantwise-plant-actions {
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #e5ebe2;
+    padding-top: 18px;
+}
+
+    .plantwise-plant-actions form {
+        flex: 1;
+        margin: 0;
+        min-width: 0;
+    }
+
+    .plantwise-plant-actions .btn {
+        width: 100%;
+        padding: 9px 8px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: normal;
+    }
+
+.plantwise-favorite-btn {
+    background: #f5f8f3;
+    color: #356348;
+    border: 1px solid #dce5d8;
+}
+
+    .plantwise-favorite-btn:hover {
+        background: #e6efe2;
+        color: #244b35;
+        border-color: #b5c9af;
+    }
+
+.plantwise-remove-btn {
+    background: transparent;
+    color: #a34e4e;
+    border: 1px solid #e6cccc;
+}
+
+    .plantwise-remove-btn:hover {
+        background: #fceeee;
+        color: #8b3535;
+        border-color: #d9a8a8;
+    }
+
+@media (max-width: 576px) {
+    .plantwise-garden-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+        .plantwise-garden-toolbar .btn {
+            width: 100%;
+        }
+
+    .plantwise-garden-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .plantwise-plant-card {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plantwise-plant-card {
+        transition: none;
+    }
+
+        .plantwise-plant-card:hover {
+            transform: none;
+        }
 }

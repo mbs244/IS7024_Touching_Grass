@@ -1,62 +1,155 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@(ViewData["Title"] ?? "Plantwise")</title>
+    <title>@(ViewData["Title"] ?? "PlantWise")</title>
+
     <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Touching_Grass.styles.css" asp-append-version="true" />
 </head>
+
 <body class="plantwise-app">
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light plantwise-navbar border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand plantwise-brand" href="/" aria-label="PlantWise home">
-                    <img src="~/images/plant_wise_logo.png" alt="PlantWise logo" class="plantwise-brand__logo" />
-                    <span class="plantwise-brand__text">PlantWise</span>
+
+    <header class="plantwise-header">
+        <nav class="navbar navbar-expand-lg navbar-light plantwise-navbar">
+            <div class="container plantwise-nav-container">
+
+                <!-- PlantWise Brand -->
+                <a class="navbar-brand plantwise-brand"
+                   href="/"
+                   aria-label="PlantWise home">
+
+                    <img src="~/images/plant_wise_logo.png"
+                         alt=""
+                         class="plantwise-brand__logo" />
+
+                    <span class="plantwise-brand__text">
+                        PlantWise
+                    </span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+
+                <!-- Mobile Navigation -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#plantwiseNavigation"
+                        aria-controls="plantwiseNavigation"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse"
+                     id="plantwiseNavigation">
+
+                    <!-- Main Navigation -->
+                    <ul class="navbar-nav mx-lg-auto plantwise-nav-menu">
+
                         <li class="nav-item">
-                            <a class="nav-link plantwise-nav-link" href="/">Watering Guide</a>
+                            <a class="nav-link plantwise-nav-link"
+                               href="/">
+                                Watering Guide
+                            </a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link plantwise-nav-link" asp-area="" asp-page="/Plants">Plant Search</a>
+                            <a class="nav-link plantwise-nav-link"
+                               asp-area=""
+                               asp-page="/Plants">
+                                Plant Search
+                            </a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link plantwise-nav-link" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link plantwise-nav-link"
+                               asp-area=""
+                               asp-page="/Privacy">
+                                Privacy
+                            </a>
                         </li>
+
+                    </ul>
+
+                    <!-- Account Navigation -->
+                    <ul class="navbar-nav plantwise-account-nav">
+
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item"><a class="nav-link plantwise-nav-link" asp-page="/MyPlants/Index">My plants</a></li>
-                            <li class="nav-item"><a class="nav-link plantwise-nav-link" asp-page="/Account/Profile">My Profile</a></li>
-                            <li class="nav-item"><partial name="_Logout" /></li>
+                            <li class="nav-item">
+                                <a class="nav-link plantwise-nav-link"
+                                   asp-page="/MyPlants/Index">
+                                    My Plants
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link plantwise-nav-link"
+                                   asp-page="/Account/Profile">
+                                    My Profile
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <partial name="_Logout" />
+                            </li>
                         }
                         else
                         {
-                            <li class="nav-item"><a class="nav-link plantwise-nav-link" asp-page="/Account/Login">Sign in</a></li>
-                            <li class="nav-item"><a class="nav-link plantwise-nav-link" asp-page="/Account/Register">Create account</a></li>
+                            <li class="nav-item">
+                                <a class="nav-link plantwise-nav-link plantwise-signin"
+                                   asp-page="/Account/Login">
+                                    Sign in
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link plantwise-register-btn"
+                                   asp-page="/Account/Register">
+                                    Create account
+                                </a>
+                            </li>
                         }
+
                     </ul>
+
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3 plantwise-main">
+
+    <!-- Main Page Content -->
+    <div class="container plantwise-content">
+        <main role="main" class="plantwise-main pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted plantwise-footer">
-        <div class="container">
-            &copy; 2026 - PlantWise - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    <!-- Footer -->
+    <footer class="plantwise-footer">
+        <div class="container plantwise-footer-inner">
+
+            <div class="plantwise-footer-brand">
+                <span class="plantwise-footer-name">
+                    PlantWise
+                </span>
+
+                <p>Water smarter. Grow better.</p>
+            </div>
+
+            <div class="plantwise-footer-links">
+                <span>&copy; 2026 PlantWise</span>
+
+                <a asp-area="" asp-page="/Privacy">
+                    Privacy
+                </a>
+            </div>
+
         </div>
     </footer>
 
@@ -65,5 +158,6 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

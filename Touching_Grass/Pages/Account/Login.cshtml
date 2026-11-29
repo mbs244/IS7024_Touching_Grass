@@ -1,10 +1,72 @@
+
 @page
 @model Touching_Grass.Pages.Account.LoginModel
-@{ ViewData["Title"] = "Plantwise - Sign In"; }
-<h1>Sign in</h1>
-<form method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-    <label asp-for="Email"></label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="text-danger"></span>
-    <label asp-for="Password"></label><input asp-for="Password" class="form-control" autocomplete="current-password" /><span asp-validation-for="Password" class="text-danger"></span>
-    <button type="submit" class="btn btn-primary mt-3">Sign in</button>
-</form>
+@{
+    ViewData["Title"] = "PlantWise - Sign In";
+}
+
+<section class="plantwise-auth-page">
+
+    <header class="plantwise-auth-header">
+        <p class="plantwise-auth-eyebrow">
+            WATER SMARTER. GROW BETTER.
+        </p>
+
+        <h1>Welcome back.</h1>
+
+        <p>Sign in to continue your plant care journey.</p>
+    </header>
+
+    <div class="plantwise-auth-card">
+
+        <h2>Sign in</h2>
+
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"
+                 role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email"
+                       class="form-label"></label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Enter your email"
+                       autocomplete="email" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password"
+                       class="form-label"></label>
+
+                <input asp-for="Password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" />
+
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100 mt-3">
+                Sign in
+            </button>
+
+        </form>
+
+        <div class="plantwise-auth-divider"></div>
+
+        <p class="plantwise-auth-switch">
+            New to PlantWise?
+            <a asp-page="/Account/Register">Create an account</a>
+        </p>
+
+    </div>
+
+</section>

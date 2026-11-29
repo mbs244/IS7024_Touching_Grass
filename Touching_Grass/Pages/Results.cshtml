@@ -1,59 +1,382 @@
+
 @page
 @model ResultsModel
+
 @{
-    ViewData["Title"] = "Plantwise - Watering Guide Results";
+    ViewData["Title"] = "PlantWise - Watering Guide Results";
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-9">
-        <div class="plantwise-page-brand mb-3">
-            <img src="~/images/plant_wise_logo.png" alt="PlantWise logo" class="plantwise-page-brand__logo" />
-            <p class="h4 mb-0">PlantWise</p>
+<style>
+    .pw-results-page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 15px 60px;
+        color: #244b35;
+    }
+
+    .pw-results-back {
+        display: inline-block;
+        color: #356348;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 28px;
+    }
+
+    .pw-results-back:hover {
+        color: #183e29;
+        text-decoration: underline;
+    }
+
+    .pw-results-eyebrow {
+        color: #64836c;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .pw-results-heading {
+        color: #244b35;
+        font-size: clamp(30px, 5vw, 44px);
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .pw-results-subtitle {
+        color: #68776b;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 32px;
+    }
+
+    .pw-results-card {
+        background: #ffffff;
+        border: 1px solid #dfe7dc;
+        border-radius: 20px;
+        padding: clamp(20px, 4vw, 36px);
+        box-shadow: 0 8px 30px rgba(36, 75, 53, 0.06);
+    }
+
+    .pw-results-plant {
+        color: #244b35;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .pw-results-location {
+        display: inline-block;
+        background: #f0f4ed;
+        color: #56715d;
+        border-radius: 20px;
+        padding: 7px 14px;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .pw-results-main {
+        background: #eaf2e7;
+        border: 1px solid #dce8d7;
+        border-radius: 16px;
+        padding: 32px 20px;
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .pw-results-water-icon {
+        color: #52755a;
+        margin-bottom: 14px;
+    }
+
+    .pw-results-label {
+        color: #52755a;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .pw-results-value {
+        color: #244b35;
+        font-size: clamp(36px, 7vw, 56px);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 8px;
+    }
+
+    .pw-results-status {
+        color: #52755a;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-top: 14px;
+        margin-bottom: 0;
+    }
+
+    .pw-results-section-title {
+        color: #244b35;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .pw-results-metrics {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit, minmax(min(100%, 220px), 1fr)
+        );
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .pw-results-metric {
+        background: #f7f9f5;
+        border: 1px solid #e3eae0;
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .pw-results-metric dt {
+        color: #68776b;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .pw-results-metric dd {
+        color: #244b35;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .pw-results-explanation {
+        background: #f0f4ed;
+        border-left: 4px solid #82a17d;
+        border-radius: 8px;
+        color: #586b5c;
+        padding: 20px;
+        line-height: 1.8;
+        margin-bottom: 24px;
+    }
+
+    .pw-results-button {
+        display: inline-block;
+        background: #28583d;
+        color: #ffffff;
+        padding: 13px 24px;
+        border-radius: 9px;
+        text-decoration: none;
+        text-align: center;
+        font-weight: 600;
+        transition: background 0.2s ease;
+    }
+
+    .pw-results-button:hover {
+        background: #1d422e;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .pw-results-warning {
+        background: #fff9ed;
+        border: 1px solid #e9d9b4;
+        color: #80632e;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+    }
+
+    .pw-results-note {
+        color: #68776b;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+    }
+
+    .pw-results-footer {
+        text-align: center;
+        color: #7b897c;
+        font-size: 14px;
+        margin-top: 30px;
+    }
+</style>
+
+<section class="pw-results-page">
+
+    <a href="/" class="pw-results-back">
+        &larr; Back to watering guide
+    </a>
+
+    <p class="pw-results-eyebrow">
+        Personalized watering guide
+    </p>
+
+    <h1 class="pw-results-heading">
+        Your watering recommendation.
+    </h1>
+
+    <p class="pw-results-subtitle">
+        A smarter way to care for your plants.
+        Understand how much water your plant needs.
+    </p>
+
+    @if (Model.Recommendation is null)
+    {
+        <div class="pw-results-card">
+
+            <div class="pw-results-warning" role="alert">
+
+                <h2 class="h5 fw-bold">
+                    Recommendation unavailable
+                </h2>
+
+                <p class="mb-0">
+                    @Model.ErrorMessage
+                </p>
+
+            </div>
+
+            <a href="/" class="pw-results-button">
+                Start a new lookup
+            </a>
+
         </div>
-        <h1 class="display-6">Watering recommendation</h1>
+    }
+    else
+    {
+        <div class="pw-results-card"
+             aria-labelledby="recommendation-heading">
 
-        @if (Model.Recommendation is null)
-        {
-            <div class="alert alert-warning" role="alert">
-                @Model.ErrorMessage
-            </div>
-            <a href="/" class="btn btn-primary">Start a new lookup</a>
-        }
-        else
-        {
-            <div class="card shadow-sm mb-3" aria-labelledby="recommendation-heading">
-                <div class="card-body">
-                    <h2 id="recommendation-heading" class="h4">@Model.Recommendation.PlantDisplayName</h2>
-                    <p class="text-muted mb-3">ZIP code: @Model.Recommendation.ZipCode</p>
-                    <p class="display-6">@Model.Recommendation.NetNeedInches.ToString("0.00") in</p>
-                    @if (Model.WaterStatusMessage is not null)
-                    {
-                        <p class="lead" role="status">@Model.WaterStatusMessage.Message</p>
-                    }
-                    <p class="mb-0">@Model.Recommendation.Explanation</p>
+            <h2 id="recommendation-heading"
+                class="pw-results-plant">
+
+                @Model.Recommendation.PlantDisplayName
+
+            </h2>
+
+            <span class="pw-results-location">
+                ZIP code: @Model.Recommendation.ZipCode
+            </span>
+
+            <div class="pw-results-main">
+
+                <div class="pw-results-water-icon"
+                     aria-hidden="true">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="40"
+                         height="40"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M12 3c-3 4-7 8-7 12a7 7 0 0 0 14 0c0-4-4-8-7-12Z" />
+
+                        <path d="M8 15a4 4 0 0 0 4 4" />
+
+                    </svg>
+
                 </div>
-            </div>
 
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h2 class="h5">How this was calculated</h2>
-                    <dl class="row mb-0">
-                        <dt class="col-sm-7">Evapotranspiration</dt>
-                        <dd class="col-sm-5">@Model.Recommendation.EvapotranspirationInches.ToString("0.00") in</dd>
-                        <dt class="col-sm-7">Plant water factor</dt>
-                        <dd class="col-sm-5">@Model.Recommendation.PlantFactor.ToString("0.00")</dd>
-                        <dt class="col-sm-7">Gross water need</dt>
-                        <dd class="col-sm-5">@Model.Recommendation.GrossNeedInches.ToString("0.00") in</dd>
-                        <dt class="col-sm-7">Rainfall</dt>
-                        <dd class="col-sm-5">− @Model.Recommendation.RainfallInches.ToString("0.00") in</dd>
-                        <dt class="col-sm-7">Net watering need</dt>
-                        <dd class="col-sm-5">@Model.Recommendation.NetNeedInches.ToString("0.00") in</dd>
-                    </dl>
+                <p class="pw-results-label">
+                    Recommended watering
+                </p>
+
+                <div class="pw-results-value">
+                    @Model.Recommendation.NetNeedInches.ToString("0.00") in
                 </div>
+
+                <p class="mb-0 text-muted">
+                    Net watering need
+                </p>
+
+                @if (Model.WaterStatusMessage is not null)
+                {
+                    <p class="pw-results-status" role="status">
+                        @Model.WaterStatusMessage.Message
+                    </p>
+                }
+
             </div>
 
-            <p class="small text-muted">This estimate uses temporary mock weather values for the first PlantWise vertical slice.</p>
-            <a href="/" class="btn btn-outline-primary">Calculate another plant</a>
-        }
-    </div>
-</div>
+            <h2 class="pw-results-section-title">
+                How this was calculated
+            </h2>
+
+            <dl class="pw-results-metrics">
+
+                <div class="pw-results-metric">
+
+                    <dt>Evapotranspiration</dt>
+
+                    <dd>
+                        @Model.Recommendation.EvapotranspirationInches.ToString("0.00") in
+                    </dd>
+
+                </div>
+
+                <div class="pw-results-metric">
+
+                    <dt>Plant water factor</dt>
+
+                    <dd>
+                        @Model.Recommendation.PlantFactor.ToString("0.00")
+                    </dd>
+
+                </div>
+
+                <div class="pw-results-metric">
+
+                    <dt>Gross water need</dt>
+
+                    <dd>
+                        @Model.Recommendation.GrossNeedInches.ToString("0.00") in
+                    </dd>
+
+                </div>
+
+                <div class="pw-results-metric">
+
+                    <dt>Rainfall</dt>
+
+                    <dd>
+                        @Model.Recommendation.RainfallInches.ToString("0.00") in
+                    </dd>
+
+                </div>
+
+            </dl>
+
+            <h2 class="pw-results-section-title">
+                Understanding your recommendation
+            </h2>
+
+            <div class="pw-results-explanation">
+
+                @Model.Recommendation.Explanation
+
+            </div>
+
+            <p class="pw-results-note">
+                This estimate uses temporary mock weather
+                values for the first PlantWise vertical slice.
+            </p>
+
+            <a href="/" class="pw-results-button">
+                Calculate another plant
+            </a>
+
+        </div>
+    }
+
+    <p class="pw-results-footer">
+        Water smarter. Grow better.
+    </p>
+
+</section>

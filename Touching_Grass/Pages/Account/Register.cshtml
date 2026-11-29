@@ -1,12 +1,103 @@
+
 @page
 @model Touching_Grass.Pages.Account.RegisterModel
-@{ ViewData["Title"] = "Plantwise - Create Account"; }
-<h1>Create account</h1>
-<form method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-    <label asp-for="Email"></label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="text-danger"></span>
-    <label asp-for="Password"></label><input asp-for="Password" class="form-control" autocomplete="new-password" /><span asp-validation-for="Password" class="text-danger"></span>
-    <label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" /><span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-    <label asp-for="DefaultZipCode"></label><input asp-for="DefaultZipCode" class="form-control" inputmode="numeric" autocomplete="postal-code" /><span asp-validation-for="DefaultZipCode" class="text-danger"></span>
-    <button type="submit" class="btn btn-primary mt-3">Create account</button>
-</form>
+@{
+    ViewData["Title"] = "PlantWise - Create Account";
+}
+
+<section class="plantwise-auth-page">
+
+    <header class="plantwise-auth-header">
+        <p class="plantwise-auth-eyebrow">
+            WATER SMARTER. GROW BETTER.
+        </p>
+
+        <h1>Let's grow together.</h1>
+
+        <p>Create your account and start your plant care journey.</p>
+    </header>
+
+    <div class="plantwise-auth-card">
+
+        <h2>Create account</h2>
+
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"
+                 role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email"
+                       class="form-label"></label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Enter your email"
+                       autocomplete="email" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password"
+                       class="form-label"></label>
+
+                <input asp-for="Password"
+                       class="form-control"
+                       placeholder="Create a password"
+                       autocomplete="new-password" />
+
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword"
+                       class="form-label">
+                    Confirm password
+                </label>
+
+                <input asp-for="ConfirmPassword"
+                       class="form-control"
+                       placeholder="Re-enter your password"
+                       autocomplete="new-password" />
+
+                <span asp-validation-for="ConfirmPassword"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DefaultZipCode"
+                       class="form-label">
+                    Default ZIP code
+                </label>
+
+                <input asp-for="DefaultZipCode"
+                       class="form-control"
+                       placeholder="e.g. 45202"
+                       inputmode="numeric"
+                       autocomplete="postal-code" />
+
+                <span asp-validation-for="DefaultZipCode"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100 mt-3">
+                Create account
+            </button>
+
+        </form>
+
+        <div class="plantwise-auth-divider"></div>
+
+        <p class="plantwise-auth-switch">
+            Already have an account?
+            <a asp-page="/Account/Login">Sign in</a>
+        </p>
+
+    </div>
+
+</section>
