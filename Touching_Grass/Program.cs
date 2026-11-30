@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Touching_Grass.Data;
+using Touching_Grass.Endpoints;
 using Touching_Grass.Models;
 using Touching_Grass.Repositories;
 using Touching_Grass.Services;
@@ -103,6 +104,7 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
+app.MapPlantEndpoints();
 if (!isDevelopment)
 {
     app.MapHealthChecks("/health");

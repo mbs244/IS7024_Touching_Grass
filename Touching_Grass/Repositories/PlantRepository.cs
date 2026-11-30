@@ -12,6 +12,12 @@ public sealed class PlantRepository : IPlantRepository
         _dataLoader = dataLoader;
     }
 
+    public async Task<IReadOnlyList<Plant>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        var plants = await _dataLoader.LoadAsync<Plant>("plants.json", cancellationToken);
+        return plants.Take(50).ToList();
+    }
+
     public async Task<PlantMatch> FindAsync(string plantName, CancellationToken cancellationToken = default)
     {
         var normalizedName = plantName.Trim();

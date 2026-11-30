@@ -118,6 +118,8 @@ public sealed class PlantAutocompleteHandlerTests
             _plants = plants;
         }
 
+        public Task<IReadOnlyList<Plant>> GetAllAsync(CancellationToken cancellationToken = default) => Task.FromResult(_plants);
+
         public Task<PlantMatch> FindAsync(string plantName, CancellationToken cancellationToken = default) => Task.FromResult(PlantMatch.Missing());
 
         public Task<IReadOnlyList<Plant>> SearchAsync(string searchTerm, CancellationToken cancellationToken = default)

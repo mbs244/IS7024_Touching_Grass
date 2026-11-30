@@ -114,6 +114,9 @@ public sealed class PlantsPageTests
 
         public string? LastSearchTerm { get; private set; }
 
+        public Task<IReadOnlyList<Plant>> GetAllAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(_results);
+
         public Task<PlantMatch> FindAsync(string plantName, CancellationToken cancellationToken = default) =>
             Task.FromResult(PlantMatch.Missing());
 
