@@ -67,6 +67,15 @@ builder.Services.AddHttpClient<OpenMeteoService>((services, client) =>
         configuration.GetValue<double>("WeatherApis:OpenMeteo:TimeoutSeconds"));
     client.DefaultRequestHeaders.UserAgent.ParseAdd("PlantWise/1.0");
 });
+builder.Services.AddHttpClient<MushroomFeedService>((services, client) =>
+{
+    var configuration = services.GetRequiredService<IConfiguration>();
+    client.BaseAddress = new Uri(configuration["MushroomFeed:Url"]
+        ?? throw new InvalidOperationException("Mushroom Finder feed URL is not configured."));
+    client.Timeout = TimeSpan.FromSeconds(
+        configuration.GetValue<double>("MushroomFeed:TimeoutSeconds"));
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("PlantWise/1.0");
+});
 builder.Services.AddHttpClient<VisualCrossingService>((services, client) =>
     {
         var configuration = services.GetRequiredService<IConfiguration>();

@@ -1,0 +1,67 @@
+@page
+@model PartnerFeedModel
+@{
+    ViewData["Title"] = "PlantWise - Mushroom Finder";
+}
+
+<section class="plantwise-search-page">
+    <header class="plantwise-search-header">
+        <p class="plantwise-search-eyebrow">PARTNER FIELD GUIDE</p>
+        <h1>Mushroom Finder.</h1>
+        <p class="plantwise-search-description">
+            Explore mushroom details shared by the Mushroom Finder app.
+        </p>
+    </header>
+
+    <p class="plantwise-search-description">
+        Data comes from the Mushroom Finder app and is for identification only, not eating advice.
+    </p>
+
+    @if (Model.IsUnavailable)
+    {
+        <div class="alert alert-warning mt-4" role="alert">
+            This feed is temporarily unavailable.
+        </div>
+    }
+    else if (Model.Mushrooms.Count == 0)
+    {
+        <div class="alert alert-info mt-4" role="status">
+            No mushrooms are available right now.
+        </div>
+    }
+    else
+    {
+        <section class="plantwise-search-results">
+            <div class="plantwise-results-card">
+                <div class="table-responsive">
+                    <table class="table plantwise-results-table">
+                        <caption>Mushrooms provided by the Mushroom Finder app</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Common name</th>
+                                <th scope="col">Scientific name</th>
+                                <th scope="col">Edibility</th>
+                                <th scope="col">Regions</th>
+                                <th scope="col">Seasons</th>
+                                <th scope="col">Habitat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var mushroom in Model.Mushrooms)
+                            {
+                                <tr>
+                                    <td class="plantwise-common-name">@PartnerFeedModel.DisplayValue(mushroom.CommonName)</td>
+                                    <td class="plantwise-scientific-name">@PartnerFeedModel.DisplayValue(mushroom.ScientificName)</td>
+                                    <td>@PartnerFeedModel.DisplayValue(mushroom.Edibility)</td>
+                                    <td>@PartnerFeedModel.DisplayValue(mushroom.Regions)</td>
+                                    <td>@PartnerFeedModel.DisplayValue(mushroom.Seasons)</td>
+                                    <td>@PartnerFeedModel.DisplayValue(mushroom.Habitat)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    }
+</section>
