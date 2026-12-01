@@ -81,6 +81,14 @@ public sealed class RazorPagesTestHost : IAsyncLifetime
                     Content = new StringContent(WeatherApiTestHelpers.VisualCrossingResponse(period, 0.1m))
                 };
             }));
+        builder.Services.AddHttpClient<MushroomFeedService>(client =>
+                client.BaseAddress = new Uri("https://mushroom-feed.test/api/mushrooms"))
+            .ConfigurePrimaryHttpMessageHandler(() => new FakeHttpMessageHandler(_ =>
+                new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(
+                        """[{"commonName":"Fly Agaric","scientificName":"Amanita muscaria","edibility":"NA","regions":"Midwest, Northeast","states":"Ohio, Oregon","seasons":"Spring, Fall","habitat":"woods","imageUrl":"/images/mushrooms/amanita-muscaria.jpg","attributionText":"Photo by Example"},{"commonName":"NA","scientificName":"NA","edibility":"edible","regions":"NA","states":"NA","seasons":"NA","habitat":"NA"}]""")
+                }));
         builder.Services.AddScoped<IWateringCalculatorService, WateringCalculatorService>();
         builder.Services.AddSingleton<IWaterStatusMessageService, WaterStatusMessageService>();
 
