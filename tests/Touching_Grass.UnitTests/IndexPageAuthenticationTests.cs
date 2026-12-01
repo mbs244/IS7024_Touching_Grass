@@ -198,6 +198,7 @@ public sealed class IndexPageAuthenticationTests
 
     private sealed class StubPlantRepository : IPlantRepository
     {
+        public Task<IReadOnlyList<Plant>> GetAllAsync(CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<Plant>>([]);
         public Task<PlantMatch> FindAsync(string plantName, CancellationToken cancellationToken = default) => Task.FromResult(PlantMatch.Missing());
         public Task<IReadOnlyList<Plant>> SearchAsync(string searchTerm, CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<Plant>>([]);
         public Task<Plant?> FindByIdAsync(int id, CancellationToken cancellationToken = default) => Task.FromResult<Plant?>(null);

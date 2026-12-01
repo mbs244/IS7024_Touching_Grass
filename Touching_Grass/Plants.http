@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:5000
+
+### Get the first 50 plants
+GET {{baseUrl}}/api/plants
+
+### Search plants by common or scientific name
+GET {{baseUrl}}/api/plants?search=salvia
